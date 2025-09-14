@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parrilla 51</title>
+
+    
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}" />
+</head>
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            
+            
+            <div class="d-flex align-items-center">
+                <button class="btn text-black me-3" type="button">
+                    <i class="bi bi-list" style="font-size: 1.8rem;"></i>
+                </button>
+
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <img src="static/img/logooo.png" alt="Logo" width="50" height="50" class="me-2">
+                    <span class="fw-bold">Parrilla 51</span>
+                </a>
+            </div>
+
+            
+            <div class="d-flex align-items-center position-relative">
+                <a href="#" class="nav-link text-black me-3" title="Carrito" data-bs-toggle="modal" data-bs-target="#carritoModal">
+                    <i class="bi bi-cart" style="font-size: 1.5rem;"></i>
+                </a>
+                
+                    <i class="bi bi-person-circle" id="logo-perfil" style="font-size: 1.5rem; cursor:pointer; color:black;"></i>
+                
+
+  
+  <div id="menu-perfil" style="
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    min-width: 180px;
+    z-index: 100;
+  ">
+    <a href="#" class="menu-item" style="display:block; padding:10px;">Mi cuenta</a>
+    <a href="#" class="menu-item" style="display:block; padding:10px;">Mis pedidos</a>
+    <a href="#" class="menu-item" style="display:block; padding:10px;">Mi historial de pedidos</a>
+    <a href="#" class="menu-item" style="display:block; padding:10px;">Mis reservas</a>
+  </div>
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+    
+    <div id="sidebar" class="sidebar">
+        <ul>
+            <li><a href="#" id="btn-inicio">Inicio</a></li>
+            <li><a href="#" id="btn-menu">Menú</a></li>
+            <li><a href="#" id="btn-reservas">Reservas</a></li>
+            <li><a href="#" id="btn-pedidos">Pedidos</a></li>
+        </ul>
+    </div>
+
+    
+    <section class="hero" id="seccion-hero">
+        <div class="hero-texto">
+            <h1>Bienvenidos a Parrilla 51</h1>
+            <p>Carne 100% colombiana, desde 1997</p>
+        </div>
+    </section>
+
+    
+    <div id="Carta_menu" style="display: none; text-align: center;">
+        <h2 style="margin-top: 30px; background-color: #882d2d; color: white; padding: 10px; border-radius: 20px; display: inline-block;">
+            Nuestro menú
+        </h2>
+        <div>
+            <img src="{{ url_for('static', filename='img/Carta_menu.jpg') }}"
+                 alt="Nuestro menú"
+                 style="max-width: 60%; max-height: 900px; object-fit: contain; margin-top: 15px;">
+        </div>
+    </div>
+
+  
+    <div id="form-reservas" style="display: none; text-align: center; margin: 30px;">
+        <h2 style="background-color: #882d2d; color: white; padding: 10px; border-radius: 20px; display: inline-block;">
+            Reservas
+        </h2>
+
+        <form id="formulario-reservas" style="display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: auto;">
+            <label>Escribe tu nombre completo <span>#</span></label>
+            <input type="text" id="nombre" placeholder="Escribe tu nombre completo" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo se permiten letras y espacios">
+
+            <label>Número de documento de identidad <span>#</span></label>
+            <input type="text" id="documento" placeholder="Número de documento de identidad" required pattern="[0-9]+" title="Solo se permiten números">
+
+            <label>Número celular <span>#</span></label>
+            <input type="tel" id="celular" placeholder="Número celular" required pattern="[0-9]{10}" title="Debe tener 10 dígitos">
+
+            <label>Pax <span>#</span></label>
+            <select id="personas" required>
+                <option disabled selected>Selecciona el número de personas</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5 o más</option>
+            </select>
+
+            <label>Fecha y hora de la reserva <span>#</span></label>
+            <input type="datetime-local" id="fecha-hora" required>
+
+            <label>Selecciona el tipo de evento vas a realizar <span>#</span></label>
+            <select id="evento" required>
+                <option disabled selected>Tipo de evento</option>
+                <option>Almuerzo</option>
+                <option>Reunión</option>
+                <option>Celebración</option>
+                <option>Otro</option>
+            </select>
+
+            <textarea id="comentarios" placeholder="Comentarios" rows="3"></textarea>
+
+            <button type="submit" style="background-color: #882d2d; color: white; border: none; padding: 10px; border-radius: 10px;">Enviar</button>
+        </form>
+    </div>
+
+    
+    <div id="confirmacion-reserva" class="tarjeta-confirmacion" style="display: none;">
+        <h2>Felicitaciones</h2>
+        <p><strong id="nombre-usuario"></strong>, tu reserva ha sido realizada y confirmada con éxito</p>
+
+        <div class="info-reserva">
+            <p><strong>📄 Información de tu reserva</strong></p>
+            <p>👥 <span id="resumen-personas"></span> personas</p>
+            <p>📅 <span id="resumen-fecha"></span></p>
+            <p>🕒 <span id="resumen-hora"></span></p>
+        </div>
+
+        <p class="nota">
+            Recuerda que la mesa se guardará por 15 minutos después de tu hora de reserva. Luego, dependerá de la disponibilidad.
+        </p>
+
+        <button onclick="finalizarReserva()" class="btn-finalizar">Finalizar</button>
+    </div>
+
+    
+    <section id="seccion-pedidos" style="display:none; padding: 40px; text-align: center; background: #fff;">
+        <h2 style="color:#800000; margin-bottom:20px;">Pedidos</h2>
+        <p style="color:gray;">Aquí podrás ver o hacer tus pedidos.</p>
+
+        
+        <div id="productos" class="d-flex flex-wrap justify-content-center gap-4 mt-4">
+
+    <div class="card text-center" style="width: 25rem;">      
+             <img src="static/img/Churrasco_grande.png" class="card-img-top" alt="Churrasco grande">
+    <div class="card-body">
+      <h5 class="card-title">Churrasco grande (390g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 39,000 COP</p>
+      <button class="btn btn-danger" onclick="agregarProducto('Churrasco grande', 39000)">Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 25rem;">
+    <img src="static/img/churrasco_peque.jpg" class="card-img-top" alt="Churrasco pequeño">
+    <div class="card-body">
+      <h5 class="card-title">Churrasco pequeño (230g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 25,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Churrasco pequeño', 25000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/carne_grande.png" class="card-img-top" alt="Carne grande">
+    <div class="card-body">
+      <h5 class="card-title">Carne grande (320g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 24,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Carne grande', 24000)" >Agregar</button>
+  
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/carne_peque.jpg" class="card-img-top" alt="Carne pequeña">
+    <div class="card-body">
+      <h5 class="card-title">Carne pequeña (200g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 19,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Carne pequeña', 19000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/baby_beef.jpg" class="card-img-top" alt="Baby Beef">
+    <div class="card-body">
+      <h5 class="card-title">Baby beef (250g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 32,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Baby beef', 32000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/sobrebarriga.jpeg" class="card-img-top" alt="Sobrebarriga">
+    <div class="card-body">
+      <h5 class="card-title">Sobrebarriga dorada en la parrilla o en salsa (270g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 26,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Sobrebarriga', 26000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/lengua.jpg" class="card-img-top" alt="Lengua a la parrilla">
+    <div class="card-body">
+      <h5 class="card-title">Lengua a la parrilla</h5>
+      <p class="card-text"><strong>Precio:</strong> 26,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Lengua a la Parrilla', 26000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/morillo.jpg" class="card-img-top" alt="Morillo">
+    <div class="card-body">
+      <h5 class="card-title">Morillo (290g)</h5>
+      <p class="card-text"><strong>Precio:</strong> 26,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Morillo', 26000)" >Agregar</button>
+    </div>
+  </div>
+
+  <div class="card text-center" style="width: 18rem;">
+    <img src="static/img/hamburguesa.jpg" class="card-img-top" alt="Hamburguesa">
+    <div class="card-body">
+      <h5 class="card-title">Hamburguesa con papa </h5>
+      <p class="card-text"><strong>Precio:</strong> 16,000 COP</p>
+      <button class=" btn btn-danger" onclick="agregarProducto('Hamburguesa', 16000)" >Agregar</button>
+    </div>
+  </div>
+
+</div>
+
+        </div>
+
+        
+        <div id="carrito" style="margin-top: 30px; border-top: 2px solid #800000; padding-top: 20px;">
+            <h3>🛒 Carrito</h3>
+            <ul id="lista-carrito"></ul>
+            <p><strong>Total:</strong> <span id="total">0</span> COP</p>
+            <button id="btn-confirmar">
+                style="background-color:#006400; color:white; border:none; border-radius:10px; padding:10px 20px; cursor:pointer;">
+                Confirmar pedido
+            </button>
+            <button onclick="irAlCarrito()" style="margin-top:10px; background-color:#000080; color:white; border:none; border-radius:10px; padding:10px 20px; cursor:pointer;">
+  Ir al carrito
+</button>
+
+        </div>
+    </section>
+
+    
+    
+     <section id="seccion-inicio">
+    <div class="historia">
+        <h2>Nuestra Historia</h2>
+        <p>
+            Parrilla 51 es un restaurante fundado en Bogotá en la localidad de Chapinero, en el año 1997,
+            el cual se destaca por su carne 100% colombiana, en el cual tienes que probar su delicioso churrasco.
+        </p>
+    </div>
+        
+        <div class="info-box">
+            <div>
+            <h3>Horarios</h3>
+            <p>Lunes a Domingo 11:30 A.M. - 4:30 P.M.</p>
+        </div>
+
+        <div>
+            <h3>Datos</h3>
+            <p>calle. 51 #16a - 71 Bogotá, Colombia</p>
+            <p>📞 2487990</p>
+        </div>
+        </div>
+    </section>
+
+
+    
+    <div class="modal fade" id="carritoModal" tabindex="-1" aria-labelledby="carritoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="carritoModalLabel">Resumen del Pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="carrito-body"></tbody>
+                    </table>
+                    <h5 class="text-end">Total: <span id="total-carrito">0</span> COP</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir Comprando</button>
+                    <button type="button" class="btn btn-success">Finalizar Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+</body>
+</html>

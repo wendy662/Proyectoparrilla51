@@ -1,0 +1,233 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #999595;
+    text-align: center;
+}
+
+.header {
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 40px;
+}
+
+.header .logo {
+    width: 10px;
+}
+
+.header .info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.banner img {
+    width: 100%;
+    max-height: 100px;
+    object-fit: cover;
+}
+
+.custom-navbar {
+  background-color: #7992a7; 
+}
+
+
+.hero {
+    height: 70vh;
+    background: url("../img/carne.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: rgb(4, 4, 4);
+    text-shadow: 2px 2px 5px rgb(121, 118, 118);
+    padding-top: 10%;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 40px; 
+    margin-top: 0px;
+    height: auto;
+}
+
+
+.historia {
+    padding: 20px;
+}
+
+.historia h2 {
+    color: #b8860b;
+}
+
+.historia p {
+    background: #b33a3a;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-box {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px;
+    padding: 10px;
+    background: #004d66;
+    color: white;
+    border-radius: 10px;
+}
+
+.info-box div {
+    width: 45%;
+}
+
+
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  background-color: #fff;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  border-right: 1px solid #ccc;
+}
+
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 20px;
+}
+
+.sidebar ul li {
+  margin: 20px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+.sidebar ul li a.active {
+  color: goldenrod;
+  font-weight: bold;
+}
+
+.sidebar ul li a:hover {
+  color: #666;
+}
+
+#form-reservas input,
+#form-reservas select,
+#form-reservas textarea {
+  border-radius: 15px;
+  border: 2px solid #882d2d;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+#form-reservas label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.tarjeta-confirmacion {
+    display: none;
+    text-align: center;
+    margin: 30px auto;
+    background-color: #8B2C2C;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+}
+
+.tarjeta-confirmacion h2 {
+    color: limegreen;
+}
+
+.info-reserva {
+    background-color: white;
+    color: black;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 15px auto;
+    width: 90%;
+}
+
+.nota {
+    font-size: 14px;
+}
+
+.btn-finalizar {
+    margin-top: 10px;
+    background-color: #B23B3B;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.card img {
+    width: 100%;              
+    height: 220px;            
+    object-fit: cover;        
+    border-top-left-radius: 0.5rem;  
+    border-top-right-radius: 0.5rem;
+}
+
+#menu-perfil a {
+  color: black;           
+  text-decoration: none;  
+  outline: none;         
+}
+
+#menu-perfil a:hover,
+#menu-perfil a:focus,
+#menu-perfil a:active {
+  color: black;           
+  text-decoration: none;  
+  outline: none;
+}
+
+
+
+
+
+input.error, select.error, textarea.error {
+  border: 2px solid #e74c3c !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 6px rgba(231, 76, 60, 0.25) !important;
+  outline: none !important;
+}
+
+
+label.error-label::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+
+
+.is-invalid {
+  border: 3px solid red !important;
+  background-color: #ffe6e6 !important;
+}
